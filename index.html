@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>크리스마스 선물 예산 계산기</title>
+
+<meta name="description" content="크리스마스 선물 비용과 배송비를 입력하고 총지출 및 남은 예산을 무료로 계산하세요.">
+
+<meta property="og:title" content="크리스마스 선물 예산 계산기">
+<meta property="og:description" content="연인, 부모님, 친구, 직장동료 선물 예산을 간편하게 계산하세요.">
+<meta property="og:type" content="website">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 15px;
+  background: #f1f5f2;
+  color: #24382d;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+}
+
+.calculator {
+  max-width: 760px;
+  margin: 20px auto;
+  background: #ffffff;
+  border: 1px solid #d9e1db;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+.header {
+  padding: 32px 16px;
+  background: linear-gradient(135deg, #102e20, #23553b);
+  color: #ffffff;
+  text-align: center;
+}
+
+.gift {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 26px;
+  color: #f1d397;
+  margin: 8px 0 12px;
+  line-height: 1.5;
+}
+
+.header p {
+  font-size: 14px;
+  margin: 0;
+  color: #e1e9e3;
+}
+
+.content {
+  padding: 25px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #d5ddd7;
+  border-radius: 12px;
+  font-size: 17px;
+  color: #24382d;
+  background: #fafcfb;
+  margin-bottom: 20px;
+}
+
+input:focus {
+  outline: 2px solid #bca16a;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 15px;
+}
+
+.result {
+  background: #eef5ef;
+  border: 1px solid #d9e6dc;
+  padding: 22px;
+  border-radius: 16px;
+}
+
+.result-label {
+  font-size: 14px;
+  color: #526459;
+}
+
+.amount {
+  font-size: 30px;
+  font-weight: bold;
+  margin: 10px 0 18px;
+  overflow-wrap: anywhere;
+}
+
+.bar {
+  display: flex;
+  height: 12px;
+  background: #dce5df;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.bar div {
+  height: 100%;
+  transition: width 0.2s;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #d5e0d8;
+  margin: 20px 0;
+}
+
+#remaining {
+  color: #087a39;
+}
+
+#message {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 12px;
+  background: #194b32;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #103823;
+}
+
+.footer {
+  text-align: center;
+  color: #78877e;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .content {
+    padding: 17px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .grid {
+    gap: 0 10px;
+  }
+
+  .amount {
+    font-size: 26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="calculator">
+
+  <header class="header">
+    <div class="gift">🎁</div>
+    <h1>크리스마스 선물 예산 계산기</h1>
+    <p>소중한 사람을 위한 알뜰한 선물 준비</p>
+  </header>
+
+  <section class="content">
+
+    <label for="budget">전체 선물 예산 (원)</label>
+    <input type="number" id="budget" value="300000" min="0">
+
+    <div class="grid">
+
+      <div>
+        <label for="lover">연인·배우자 (원)</label>
+        <input type="number" id="lover" value="100000" min="0">
+      </div>
+
+      <div>
+        <label for="family">부모님·가족 (원)</label>
+        <input type="number" id="family" value="100000" min="0">
+      </div>
+
+      <div>
+        <label for="friends">친구 (원)</label>
+        <input type="number" id="friends" value="50000" min="0">
+      </div>
+
+      <div>
+        <label for="coworkers">직장동료·지인 (원)</label>
+        <input type="number" id="coworkers" value="30000" min="0">
+      </div>
+
+    </div>
+
+    <label for="extra">포장비 및 배송비 (원)</label>
+    <input type="number" id="extra" value="10000" min="0">
+
+    <div class="result" aria-live="polite">
+
+      <div class="result-label">예상 총지출 금액</div>
+      <div class="amount" id="total">290,000원</div>
+
+      <div class="bar">
+        <div id="bar0" style="background:#a53939"></div>
+        <div id="bar1" style="background:#235b40"></div>
+        <div id="bar2" style="background:#c6a15c"></div>
+        <div id="bar3" style="background:#668b9c"></div>
+        <div id="bar4" style="background:#999999"></div>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot" style="background:#a53939"></i>연인</span>
+        <span><i class="dot" style="background:#235b40"></i>가족</span>
+        <span><i class="dot" style="background:#c6a15c"></i>친구</span>
+        <span><i class="dot" style="background:#668b9c"></i>동료</span>
+        <span><i class="dot" style="background:#999999"></i>기타</span>
+      </div>
+
+      <hr>
+
+      <div class="result-label" id="remainingLabel">
+        남은 선물 예산
+      </div>
+
+      <div class="amount" id="remaining">10,000원</div>
+
+      <div id="message"></div>
+
+    </div>
+
+    <button type="button" onclick="resetCalculator()">
+      ↻ 계산기 초기화
+    </button>
+
+    <div class="footer">
+      회원가입 없이 무료 이용 가능<br>
+      입력한 금액은 별도로 저장하거나 전송하지 않습니다.<br>
+      Merry Christmas!
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+const ids = [
+  "lover",
+  "family",
+  "friends",
+  "coworkers",
+  "extra"
+];
+
+function getNumber(id) {
+  return Math.max(
+    0,
+    Number(document.getElementById(id).value) || 0
+  );
+}
+
+function won(value) {
+  return Math.round(value).toLocaleString("ko-KR") + "원";
+}
+
+function calculate() {
+
+  const budget = getNumber("budget");
+  const values = ids.map(getNumber);
+
+  const total = values.reduce(
+    (sum, value) => sum + value, 0
+  );
+
+  const remaining = budget - total;
+
+  document.getElementById("total").textContent = won(total);
+
+  document.getElementById("remaining").textContent =
+    won(Math.abs(remaining));
+
+  const maxValue = Math.max(budget, total, 1);
+
+  values.forEach(function(value, index) {
+    document.getElementById("bar" + index).style.width =
+      (value / maxValue * 100) + "%";
+  });
+
+  const label = document.getElementById("remainingLabel");
+  const amount = document.getElementById("remaining");
+  const message = document.getElementById("message");
+
+  if (remaining >= 0) {
+
+    label.textContent = "남은 선물 예산";
+    amount.style.color = "#087a39";
+    message.style.color = "#087a39";
+
+    message.textContent =
+      "✓ 설정한 예산 범위 내에서 구매할 수 있습니다.";
+
+  } else {
+
+    label.textContent = "초과 지출 금액";
+    amount.style.color = "#c62828";
+    message.style.color = "#c62828";
+
+    message.textContent =
+      "⚠ 예산을 초과했습니다. 선물 금액을 조정해 보세요.";
+
+  }
+}
+
+function resetCalculator() {
+
+  document.getElementById("budget").value = 300000;
+  document.getElementById("lover").value = 100000;
+  document.getElementById("family").value = 100000;
+  document.getElementById("friends").value = 50000;
+  document.getElementById("coworkers").value = 30000;
+  document.getElementById("extra").value = 10000;
+
+  calculate();
+}
+
+document.querySelectorAll("input").forEach(function(input) {
+  input.addEventListener("input", calculate);
+});
+
+calculate();
+</script>
+
+</body>
+</html>
